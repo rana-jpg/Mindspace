@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div style="padding:10px; background:#f2f2f2;">
+  <a href="/journal">Journal</a> |
+  <a href="/mood">Mood</a> |
+  <a href="/insights">Insights</a> |
+  <a href="/my_journals">Past Journals</a> |
+  <a href="/dashboard">Dashboard</a> |
+  <a href="/logout">Logout</a>
+</div>
+
+
+<div class="container" style="width:600px;">
+    <h2>Your Insights 📊</h2>
+<h3>{{ message }}</h3>
+    <p>{{ avg_sentiment }}</p>
+
+    <br>
+
+    <canvas id="moodChart"></canvas>
+
+    <br><br>
+    <button onclick="location.href='/dashboard'">Back to Dashboard</button>
+</div>
+
+<script>
+    const moodData = {{ mood_data | tojson }};
+
+    const labels = moodData.map(item => item[0]);
+    const counts = moodData.map(item => item[1]);
+
+    const ctx = document.getElementById('moodChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Mood Frequency',
+                data: counts
+            }]
+        }
+    });
+</script>
+</body>
+</html>

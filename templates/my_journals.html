@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Journals</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .journal-card {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    text-align: left;
+    position: relative;
+}
+
+.journal-date {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 12px;
+    color: gray;
+}
+</style>
+</head>
+<body>
+<div style="padding:10px; background:#f2f2f2;">
+  <a href="/journal">Journal</a> |
+  <a href="/mood">Mood</a> |
+  <a href="/insights">Insights</a> |
+  <a href="/my_journals">Past Journals</a> |
+  <a href="/dashboard">Dashboard</a> |
+  <a href="/logout">Logout</a>
+</div>
+
+
+<div class="container" style="width:700px;">
+    <h2>My Journal Entries 📚</h2>
+
+    {% if journals %}
+        {% for content, sentiment,created_at in journals %}
+            <div class="journal-card">
+<span class="journal-date">{{ created_at }}
+</span>
+                <p>{{ content }}</p>
+
+                <div class="sentiment">
+
+                    {% set text = content.lower() %}
+
+                    {% if "kill" in text or "suicide" in text or "die" in text or "hurt" in text or "self harm" in text %}
+                        🤍 Negative
+
+                    {% elif sentiment > 0.2 %}
+                        🌟 Positive
+
+                    {% elif sentiment < -0.2 %}
+                        🤍 Negative
+
+                    {% else %}
+                        ⚖️ Neutral
+
+                    {% endif %}
+
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No journal entries yet.</p>
+    {% endif %}
+
+    <br>
+    <button onclick="location.href='/dashboard'">Back to Dashboard</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - MindSpace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="split-screen">
+
+    <!-- LEFT SIDE - VIDEO -->
+    <div class="video-section">
+        <video autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='videos/bg.mp4') }}" type="video/mp4">
+        </video>
+        <div class="video-overlay">
+            <h1>MindSpace</h1>
+            <p>Reflect. Release. Reset.</p>
+        </div>
+    </div>
+
+    <!-- RIGHT SIDE - LOGIN -->
+    <div class="form-section">
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <form method="POST">
+                <input type="text" name="name" placeholder="Enter your name" required>
+                <input type="password" name="password" placeholder="Enter your password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p class="signup-link">
+                Don’t have an account? <a href="/signup">Sign up</a>
+            </p>
+          </div>
+    </div>
+
+</body>
+</html>

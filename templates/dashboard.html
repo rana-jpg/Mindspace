@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+{% include 'chatbot.html' %}
+<body>
+
+<div class="dashboard-wrapper">
+  <div class="dashboard-card">
+
+    <h1>Hi {{ username }} 🌿</h1>
+    <p class="subtitle">Your thoughts matter. Let's check in today.</p>
+
+    <div class="dashboard-buttons">
+        <a href="/journal">Write Journal</a>
+        <a href="/my_journals">My Journals</a>
+        <a href="/mood">Track Mood</a>
+        <a href="/insights">View Insights</a>
+        <a href="#" onclick="confirmLogout()">Logout</a>
+    </div>
+
+  </div>
+</div>
+<script>
+function confirmLogout() {
+    let result = confirm("🌿 Are you sure you want to log out of MindSpace?\nYour thoughts will be here when you return 🤍");
+
+    if (result) {
+        window.location.href = "/logout";
+    }
+}
+</script>
+
+</div>
+</body>
+</html>

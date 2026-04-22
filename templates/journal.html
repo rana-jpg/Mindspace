@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Write Journal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .journal-box {
+            width: 100%;
+            height: 200px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            resize: none;
+            font-size: 15px;
+        }
+
+        .journal-box:focus {
+            outline: none;
+            border: 1px solid #6A5ACD;
+            box-shadow: 0 0 8px rgba(106, 90, 205, 0.4);
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: gray;
+        }
+    </style>
+</head>
+<div class="journal-wrapper">
+
+    <div class="journal-book">
+
+        <img src="{{ url_for('static', filename='bg.jpg') }}" class="journal-image">
+
+        <form method="POST" class="journal-form">
+            <textarea name="content" placeholder="Write your thoughts here..."></textarea>
+            <button type="submit">Save Entry</button>
+        </form>
+
+    </div>
+
+</div>
+<script>
+    const textArea = document.getElementById("journalText");
+    const counter = document.getElementById("count");
+
+    textArea.addEventListener("input", function() {
+        counter.textContent = textArea.value.length;
+    });
+</script>
+
+<!-- MindBot -->
+<div id="mindbot">
+    <div class="mindbot-header">
+        🤎 MindBot
+    </div>
+
+    <div id="mindbot-message">
+        How are you really feeling today?
+    </div>
+
+    <!-- Breathing Circle -->
+    <div class="breathing-circle" id="breathingCircle"></div>
+
+    <!-- Prompt Suggestions -->
+    <div class="mindbot-prompts">
+        <button onclick="insertPrompt('What made today feel heavy?')">Heavy Day</button>
+        <button onclick="insertPrompt('What am I grateful for today?')">Gratitude</button>
+        <button onclick="insertPrompt('What do I need right now?')">What I Need</button>
+    </div>
+</div>
+<script>
+const textarea = document.querySelector("textarea");
+const messageBox = document.getElementById("mindbot-message");
+const circle = document.getElementById("breathingCircle");
+
+// Insert prompt into journal
+function insertPrompt(text) {
+    textarea.value += "\n\n" + text + "\n";
+    textarea.focus();
+}
+
+// Emotional detection
+textarea.addEventListener("input", function() {
+    const text = textarea.value.toLowerCase();
+
+    if (text.includes("sad") || text.includes("tired") || text.includes("overwhelmed")) {
+        messageBox.innerText = "Pause 🤍 Try breathing with the circle. Inhale… hold… exhale.";
+        circle.style.display = "block";
+    } 
+    else if (text.includes("angry")) {
+        messageBox.innerText = "Anger usually protects something. What boundary feels crossed?";
+        circle.style.display = "none";
+    } 
+    else if (text.includes("happy") || text.includes("grateful")) {
+        messageBox.innerText = "That’s beautiful ✨ What made this moment special?";
+        circle.style.display = "none";
+    } 
+    else {
+        messageBox.innerText = "Keep writing… I’m listening.";
+        circle.style.display = "none";
+    }
+});
+</script>
+</body>
+</html>

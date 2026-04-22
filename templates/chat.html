@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Emotional Companion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .chat-container {
+            width: 600px;
+            margin: 80px auto;
+        }
+
+        .chat-bubble {
+            padding: 12px 18px;
+            margin: 10px 0;
+            border-radius: 20px;
+            max-width: 75%;
+            font-size: 14px;
+        }
+
+        .user {
+            background: #d8c4b6;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .ai {
+            background: #f5eee6;
+            border: 1px solid #d8c4b6;
+        }
+
+        .chat-input {
+            margin-top: 20px;
+            display: flex;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+        }
+
+        .chat-input button {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+
+    <h2>Emotional Support Companion 🤎</h2>
+
+    {% for sender, message in chat_history %}
+        <div class="chat-bubble {{ sender }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <form method="POST" class="chat-input">
+        <input type="text" name="message" placeholder="How are you feeling today?" required>
+        <button type="submit">Send</button>
+    </form>
+
+    <br>
+    <button onclick="location.href='/dashboard'">Back to Dashboard</button>
+
+</div>
+
+</body>
+</html>
